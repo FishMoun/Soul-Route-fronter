@@ -9,6 +9,15 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:8123',
         changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyReq, req, res) => {
+            try {
+              proxyReq.setHeader('X-Accel-Buffering', 'no')
+            } catch (e) {
+              // ignore
+            }
+          })
+        }
       },
     },
   },
